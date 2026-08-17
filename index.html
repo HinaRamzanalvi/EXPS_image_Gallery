@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gallery | Professional Image Showcase</title>
+    <meta name="description" content="A professional image gallery built for the EXPS Nexus Internship.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="premium-header">
+        <!-- 1. Announcement Bar -->
+        <div class="announcement-bar">
+            <div class="container announcement-container">
+                <span class="announcement-main">Discover beautiful photography • Explore our latest collection</span>
+                <span class="announcement-sub">New images added weekly</span>
+            </div>
+        </div>
+
+        <!-- 2. Main Navigation Bar -->
+        <div class="main-nav-bar">
+            <div class="container main-nav-container">
+                <!-- Left: Brand Logo -->
+                <a href="#" class="brand-logo" aria-label="NexusGallery home">
+                    <span class="brand-name">Nexus<span class="brand-accent">Gallery</span></span>
+                </a>
+
+                <!-- Center-Left: Main Navigation Links -->
+                <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+                    <a href="#" class="nav-link active">Home</a>
+                    <a href="#gallery-grid" class="nav-link">Gallery</a>
+                    <a href="#toolbar-row" class="nav-link">Categories</a>
+                    <a href="#" class="nav-link" id="nav-favorites-trigger">Favorites</a>
+                    <a href="#" class="nav-link">About</a>
+                </nav>
+
+                <!-- Center: Redesigned Search Bar -->
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="image-search" placeholder="Search images..." aria-label="Search images">
+                </div>
+
+                <!-- Right: Actions & Theme Buttons & CTA -->
+                <div class="nav-actions">
+                    <button class="nav-action-btn favorites-toggle-btn" id="header-favorites-btn" title="View Favorites" aria-label="Favorites list">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="fav-badge">0</span>
+                    </button>
+                    
+                    <button id="theme-toggle" class="nav-action-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <button class="nav-action-btn profile-btn" title="Profile" aria-label="User Profile">
+                        <i class="far fa-user-circle"></i>
+                    </button>
+
+                    <a href="#gallery-grid" class="cta-btn">Explore Gallery</a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-toggle" class="mobile-menu-btn" title="Open Menu" aria-label="Open navigation menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Secondary Toolbar (Filter / Controls Row) -->
+        <div class="toolbar-bar" id="toolbar-row">
+            <div class="container toolbar-container">
+                <!-- Left: Category Filters (re-organized) -->
+                <div class="toolbar-left">
+                    <div class="filter-controls" id="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="nature">Nature</button>
+                        <button class="filter-btn" data-filter="city">City</button>
+                        <button class="filter-btn" data-filter="mountains">Mountains</button>
+                        <button class="filter-btn" data-filter="beach">Beach</button>
+                        <button class="filter-btn" data-filter="animals">Animals</button>
+                    </div>
+                </div>
+
+                <!-- Center/Right: View Toggle, Sort Select & Stats -->
+                <div class="toolbar-right">
+                    <!-- Favorites/All View Toggle -->
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" data-view="all">All Images</button>
+                        <button class="toggle-btn" data-view="favorites">
+                            <i class="fas fa-heart"></i> Favorites
+                        </button>
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <div class="sort-wrapper">
+                        <span class="sort-label">Sort:</span>
+                        <select id="sort-select" class="sort-select">
+                            <option value="default">Default</option>
+                            <option value="az">A-Z</option>
+                            <option value="za">Z-A</option>
+                            <option value="favorites">Favorites First</option>
+                        </select>
+                    </div>
+
+                    <!-- Total Stats Badge -->
+                    <div class="stats-badge">
+                        <span class="stats-count" id="stat-total">0</span>
+                        <span class="stats-text">Images</span>
+                    </div>
+
+                    <!-- Hidden components to maintain flawless JS compatibility with state updates -->
+                    <span id="stat-categories" class="hidden">0</span>
+                    <span id="stat-favorites" class="hidden">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="gallery-section">
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Gallery items will be injected by JavaScript -->
+                <div class="loader"></div>
+            </div>
+            
+           
+         <div id="empty-state" class="empty-state hidden">
+                <i class="fas fa-image-slash empty-icon"></i>
+                <h3 id="empty-title">No images found</h3>
+                <p id="empty-text">Try adjusting your search or filters to find what you're looking for.</p>
+                <button id="reset-filters" class="btn">Clear all filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+        <div class="lightbox-overlay"></div>
+        
+        <div class="lightbox-header">
+            <div class="lightbox-counter"><span id="current-index">1</span> / <span id="total-count">12</span></div>
+            <div class="lightbox-actions">
+                <button id="fav-btn-lightbox" class="icon-btn" title="Add to Favorites"><i class="far fa-heart"></i></button>
+                <button id="share-btn" class="icon-btn" title="Share Image"><i class="fas fa-share-alt"></i></button>
+                <button id="download-btn" class="icon-btn" title="Download Image"><i class="fas fa-download"></i></button>
+                <button id="fullscreen-btn" class="icon-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                <button id="close-lightbox" class="icon-btn" title="Close Lightbox" aria-label="Close Lightbox"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div class="lightbox-content-wrapper">
+            <div class="lightbox-main">
+                <button id="prev-btn" class="nav-btn prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+                
+                <div class="lightbox-image-container">
+                    <div class="image-wrapper">
+                        <img id="lightbox-img" src="" alt="Lightbox image">
+                    </div>
+                </div>
+
+                <button id="next-btn" class="nav-btn next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="lightbox-details">
+                <div class="details-content">
+                    <h2 id="lightbox-title">Image Title</h2>
+                    <p id="lightbox-caption">Image caption goes here.</p>
+                    
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Category</span>
+                            <span class="meta-value" id="meta-category">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Photographer</span>
+                            <span class="meta-value" id="meta-photographer">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Dimensions</span>
+                            <span class="meta-value" id="meta-dimensions">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tags-container" id="lightbox-tags">
+                        <!-- Tags injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox-thumbnails-wrapper">
+            <div id="lightbox-thumbnails" class="lightbox-thumbnails">
+                <!-- Thumbnails will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Link copied to clipboard!</span>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 | Designed & Developed by Hina Alvi</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
